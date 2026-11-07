@@ -1,23 +1,34 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const TARGET = "https://3bi.io/mail/inbox";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "3ʙɪ Mail" },
+      { name: "description", content: "Redirecting to 3ʙɪ Mail inbox." },
+      { property: "og:title", content: "3ʙɪ Mail" },
+      { property: "og:description", content: "Redirecting to 3ʙɪ Mail inbox." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { httpEquiv: "refresh", content: `0; url=${TARGET}` },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  useEffect(() => {
+    window.location.replace(TARGET);
+  }, []);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background text-center text-foreground">
+      <p className="text-lg">Taking you to 3ʙɪ Mail…</p>
+      <a href={TARGET} className="text-sm text-muted-foreground underline">
+        Continue to 3ʙɪ Mail
+      </a>
+    </main>
   );
 }
